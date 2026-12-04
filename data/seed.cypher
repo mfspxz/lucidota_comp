@@ -1,0 +1,10 @@
+CREATE (goal:Question {id:'restore-timeline', title:'Recover a UTC-normalized event timeline'}),
+ (clock:Capability {id:'normalize-time', title:'Normalize a timestamp to UTC'}),
+ (join:Capability {id:'join-timeline', title:'Build a chronological timeline'}),
+ (recovered:Artifact {id:'clock-shaper', name:'Clock Shaper', revision:'synthetic-r2'}),
+ (stub:Artifact {id:'clock-demo', name:'Clock Shaper demo', revision:'synthetic-stub'}),
+ (tail:Artifact {id:'timeline-join', name:'Timeline Join', revision:'synthetic-r1'}),
+ (note:Evidence {id:'archive-note-1', summary:'Synthetic changelog records a handoff to Timeline Join'}),
+ (goal)-[:NEEDS]->(clock), (clock)-[:CANDIDATE]->(recovered), (clock)-[:CANDIDATE]->(stub),
+ (recovered)-[:DOCUMENTED_BY]->(note), (note)-[:POINTS_TO]->(tail),
+ (join)-[:CANDIDATE]->(tail);
