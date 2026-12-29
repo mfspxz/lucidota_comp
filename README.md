@@ -20,6 +20,20 @@ python3 demo.py
 
 You'll see `clock-demo REJECT`, `clock-shaper PASS`, an evidence-linked discovery, and a verified composition. No LLM or paid API key is needed to run this fixture.
 
+## Local verification
+
+The timestamp normalizer requires an explicit UTC offset (for example,
+`2026-01-01T10:00:00+02:00`). Offset-less timestamps are rejected rather
+than interpreted using the host machine's timezone.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+CI runs these pure Python fixture tests in three host timezones. These tests
+do not exercise the Relate CLI or its stored graph; the full replay above
+requires the pinned Relate CLI separately.
+
 ## How it uses Relate
 
 **Mode: single file. Store: `data/lucidota.rl`.** The graph survives process exit. Judges can reopen the same saved questions, artifacts and evidence links without starting a database server. The demo opens the file read-only and uses two graph queries: discover candidates, then follow the verified candidate's evidence to the next capability.

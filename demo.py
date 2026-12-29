@@ -29,7 +29,10 @@ def query(relate, store, cypher, **params):
 
 
 def clock_shaper(value):
-    return datetime.fromisoformat(value).astimezone(timezone.utc).isoformat()
+    parsed = datetime.fromisoformat(value)
+    if parsed.utcoffset() is None:
+        raise ValueError("timestamp requires an explicit UTC offset")
+    return parsed.astimezone(timezone.utc).isoformat()
 
 
 def clock_demo_stub(value):
